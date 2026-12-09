@@ -365,14 +365,14 @@ function updateCartCount(){
 }
 
 function checkout(){
-  if(cart.length === 0) return alert("السلة فاضية");
-  let message = "السلام عليكم، عايز اطلب من موقع ابن هلال:\n\n";
-  cart.forEach(item => { message += - ${item.name} (الكمية: ${item.qty}) : ${item.price * item.qty} جنيه\n; });
+  let message = "السلام عليكم، عايز أطلب من موقع ابن هلال:\n\n";
+  cart.forEach(item => { 
+    message += `- ${item.name} (الكمية: ${item.qty}) : ${item.price * item.qty} جنيه\n`; 
+  });
   const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  message += \nالاجمالي: ${total} جنيه;
-  window.open(https://wa.me/201120431784?text=${encodeURIComponent(message)}, '_blank');
+  message += `\nالإجمالي: ${total} جنيه`;
+  window.open(`https://wa.me{encodeURIComponent(message)}`, '_blank');
 }
-
 function saveCart() {
   localStorage.setItem("ibn_helal_cart", JSON.stringify(cart));
 }
