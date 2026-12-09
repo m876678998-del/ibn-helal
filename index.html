@@ -285,7 +285,7 @@ async function loadProducts() {
 function showCategories(){
   const categories = [...new Set(allProducts.map(p => p.category))].filter(c => c);
   let buttons = '<button class="active" onclick="filterProducts(\'all\', this)">الكل</button>';
-  categories.forEach(cat => { buttons += <button onclick="filterProducts('${cat}', this)">${cat}</button>; });
+ categories.forEach(cat => { buttons += `<button onclick="filterProducts('${cat}', this)">${cat}</button>`; });
   document.getElementById("filters").innerHTML = buttons;
 }
 
