@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ابن هلال للمنظفات والمعطرات</title>
-<link rel="icon" type="image/jpeg" href="https://githubusercontent.com">
-<link rel="apple-touch-icon" href="https://githubusercontent.com">
 <style>
 *{box-sizing: border-box; margin: 0; padding: 0;}
 body{font-family:tahoma;background:#f8f9fa;margin:0;padding:0;color:#333}
@@ -271,14 +269,13 @@ async function loadProducts() {
   const text = await res.text();
   const rows = text.trim().split("\n");
   rows.shift();
-        allProducts = rows.map(row => {
-    const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+  allProducts = rows.map(row => {
+    const cols = row.split(",");
     return {
-      id: cols[0],
-      name: cols[1],
-      price: parseFloat(cols[2]) || 0,
-      category: cols[3],
-      image: cols[4]
+      name: cols[0]?.trim(),
+      price: parseFloat(cols[1]?.trim()) || 0,
+      image: cols[2]?.trim(),
+      category: cols[3]?.trim()
     };
   }).filter(p => p.name);
   showCategories();
@@ -288,7 +285,7 @@ async function loadProducts() {
 function showCategories(){
   const categories = [...new Set(allProducts.map(p => p.category))].filter(c => c);
   let buttons = '<button class="active" onclick="filterProducts(\'all\', this)">الكل</button>';
-  categories.forEach(cat => { buttons += `<button onclick="filterProducts('${cat}', this)">${cat}</button>`; });
+  categories.forEach(cat => { buttons += <button onclick="filterProducts('${cat}', this)">${cat}</button>; });
   document.getElementById("filters").innerHTML = buttons;
 }
 
@@ -320,7 +317,7 @@ function addToCart(index){
   if(exist){ exist.qty += 1; }
   else { cart.push({...product, qty: 1}); }
   updateCartCount();
-  alert(`${product.name} تم اضافته للسلة`);
+  alert(${product.name} تم اضافته للسلة);
 }
 
 function openCart(){
@@ -370,10 +367,10 @@ function updateCartCount(){
 function checkout(){
   if(cart.length === 0) return alert("السلة فاضية");
   let message = "السلام عليكم، عايز اطلب من موقع ابن هلال:\n\n";
-  cart.forEach(item => { message += `- ${item.name} (الكمية: ${item.qty}) : ${item.price * item.qty} جنيه\n`; });
+  cart.forEach(item => { message += - ${item.name} (الكمية: ${item.qty}) : ${item.price * item.qty} جنيه\n; });
   const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  message += `\nالاجمالي: ${total} جنيه`;
-  window.open(`https://wa.me/201120431784?text=${encodeURIComponent(message)}`, '_blank');
+  message += \nالاجمالي: ${total} جنيه;
+  window.open(https://wa.me/201120431784?text=${encodeURIComponent(message)}, '_blank');
 }
 
 function saveCart() {
