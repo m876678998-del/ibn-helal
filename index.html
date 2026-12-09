@@ -317,7 +317,7 @@ function addToCart(index){
   if(exist){ exist.qty += 1; }
   else { cart.push({...product, qty: 1}); }
   updateCartCount();
-  alert(${product.name} تم اضافته للسلة);
+  alert(`تم إضافة ${product.name} للسلة`);
 }
 
 function openCart(){
