@@ -271,7 +271,7 @@ async function loadProducts() {
   const text = await res.text();
   const rows = text.trim().split("\n");
   rows.shift();
-    allProducts = rows.map(row => {
+        allProducts = rows.map(row => {
     const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
     return {
       id: cols[0],
