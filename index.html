@@ -191,9 +191,53 @@ footer{background:#2c3e50;color:white;text-align:center;padding:25px;margin-top:
   border-color: #2ecc71;
   box-shadow: 0 0 8px rgba(46, 204, 113, 0.3); /* تأثير إضاءة خفيف لما الزبون يضغط على الخانة */
 }
+  /* تنسيق الشريط الأخضر المتحرك */
+.top-marquee {
+  background-color: #1b5e36; /* نفس درجة الأخضر الداكن في الصورة */
+  color: #ffffff;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  font-size: 14px;
+  position: relative;
+  z-index: 1000;
+}
+
+.marquee-content {
+  display: inline-flex;
+  gap: 60px; /* المسافة بين كل جملة والأخرى */
+  animation: scrollMarquee 22s linear infinite;
+}
+
+/* إيقاف الحركة عند وقوف الماوس لقراءة الرقم بسهولة */
+.top-marquee:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
 </style>
 </head>
 <body>
+  <!-- شريط الإعلانات العلوي المتحرك -->
+<div class="top-marquee">
+  <div class="marquee-content">
+    <span>🚚 شحن مجاني للطلبات أكثر من 800 جنيه</span>
+    <span>📞 للاستفسار والطلبات السريعة: <strong>01120431784</strong></span>
+    <span>✨ خصم 10% على جميع منتجات ابن هلال لفترة محدودة</span>
+    <!-- تكرار النص لضمان استمرار الحركة بسلاسة -->
+    <span>🚚 شحن مجاني للطلبات أكثر من 800 جنيه</span>
+    <span>📞 للاستفسار والطلبات السريعة: <strong>01120431784</strong></span>
+    <span>✨ خصم 10% على جميع منتجات ابن هلال لفترة محدودة</span>
+  </div>
+</div>
+
 <header>
   <div style="background:#ffcc00; color:#000; text-align:center; padding:15px; font-size:20px; font-weight:bold;">
   🔥 عروض الافتتاح - خصم 10% على اول اوردر 🔥
